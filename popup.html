@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      margin: 0;
+    }
+    
+    .container {
+      text-align: center;
+    }
+    
+    h1 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    button {
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    button:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+    }
+    
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    
+    .instructions {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 12px;
+    }
+    
+    .instructions kbd {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .button-group button {
+      flex: 1;
+    }
+    
+    .captured-section {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .captured-section h3 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+    }
+    
+    .clear-btn {
+      background: rgba(244, 67, 54, 0.3);
+      border-color: rgba(244, 67, 54, 0.5);
+      font-size: 12px;
+      padding: 5px 10px;
+      margin-bottom: 10px;
+    }
+    
+    .clear-btn:hover {
+      background: rgba(244, 67, 54, 0.5);
+    }
+    
+    .captured-list {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .captured-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+      font-size: 11px;
+      border-left: 3px solid #2196f3;
+    }
+    
+    .captured-item .text {
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+    
+    .captured-item .meta {
+      opacity: 0.8;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Text Capture</h1>
+    <div class="instructions">
+      <p><strong>How to use:</strong></p>
+      <p>Hold <kbd>Ctrl + Shift</kbd> and hover over text, then click to capture!</p>
+    </div>
+    
+    <div class="button-group">
+      <button id="actionBtn">Highlight Title</button>
+      <button id="getInfoBtn">Get Page Info</button>
+    </div>
+    
+    <div class="captured-section">
+      <h3>📝 Captured Texts</h3>
+      <button id="clearBtn" class="clear-btn">Clear All</button>
+      <div id="capturedList" class="captured-list"></div>
+    </div>
+    
+    <div id="status" class="status">Ready to capture text!</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
